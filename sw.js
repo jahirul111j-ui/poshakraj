@@ -1,4 +1,4 @@
-const C='poshakraj-pwa-v13-district-first';
+const C='poshakraj-pwa-v14-full-clear-photos';
 const CORE=['./','./index.html','./manifest.webmanifest'];
 self.addEventListener('install',e=>{
   e.waitUntil(
