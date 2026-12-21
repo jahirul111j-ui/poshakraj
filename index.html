@@ -1968,7 +1968,12 @@
      নাম, মোবাইল নম্বর, জেলা, থানা, ঠিকানা, পাসওয়ার্ড ও
      কনফার্ম পাসওয়ার্ড দিয়ে রেজিস্ট্রেশন; মোবাইল + পাসওয়ার্ড
      দিয়ে লগইন। রেজিস্ট্রেশনের তথ্য অর্ডারের ফর্মে অটো বসে। */
-  .account-modal{z-index:96}
+  .account-modal{z-index:140}
+  body.account-gate{overflow:hidden}
+  body.account-gate .bottomnav,body.account-gate .install-banner,body.account-gate #pwa-install-btn{display:none!important}
+  .account-modal.gate .back-btn{display:none}
+  .account-gate-note{display:none;background:#eef7f1;border:1px solid var(--green-line);border-radius:14px;color:#0b3d22;font-weight:700;font-size:15.5px;line-height:1.6;margin:0 0 16px;padding:13px 16px;text-align:center}
+  .account-modal.gate .account-gate-note{display:block}
   .account-body{padding:18px 20px calc(22px + var(--bottom-pad))}
   .account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#eef7f1;border:1px solid var(--green-line);border-radius:999px;padding:5px;margin-bottom:18px}
   .account-tab{border:0;background:transparent;border-radius:999px;padding:11px 8px;font:inherit;font-weight:700;font-size:15.5px;color:#41604d;min-height:46px;cursor:pointer}
@@ -2404,6 +2409,7 @@
       <h3 id="accountTitle">রেজিস্ট্রেশন / লগইন</h3>
     </div>
     <div class="modal-body"><div class="account-body">
+      <p class="account-gate-note">আসসালামু আলাইকুম! প্রথমে রেজিস্ট্রেশন / লগইন করুন, তারপর পণ্য দেখতে ও অর্ডার করতে পারবেন।</p>
       <div class="account-tabs" id="accountTabs" role="tablist" aria-label="রেজিস্ট্রেশন বা লগইন বেছে নিন">
         <button class="account-tab active" type="button" id="accountTabRegister" role="tab" aria-selected="true" onclick="return setAccountTab('register')">রেজিস্ট্রেশন</button>
         <button class="account-tab" type="button" id="accountTabLogin" role="tab" aria-selected="false" onclick="return setAccountTab('login')">লগইন</button>
@@ -2454,7 +2460,7 @@
           </div>
         </div>
         <button class="account-submit" type="submit">রেজিস্ট্রেশন করুন</button>
-        <p class="account-note">রেজিস্ট্রেশন করলে অর্ডারের ফর্মে আপনার নাম, মোবাইল নম্বর ও ঠিকানা অটো বসে যাবে। পেজ বন্ধ করলে আবার রেজিস্ট্রেশন করতে হবে।</p>
+        <p class="account-note">রেজিস্ট্রেশন করলে অর্ডারের ফর্মে আপনার নাম, মোবাইল নম্বর ও ঠিকানা অটো বসে যাবে। এই ফোনে অ্যাকাউন্ট সেভ থাকবে; পরে মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p>
       </form>
 
       <form class="account-form" id="loginForm" novalidate style="display:none" onsubmit="return submitLogin(event)">
@@ -6290,7 +6296,7 @@ var INFO = {
   terms: { title:'Terms & Conditions', body:'<p>• পণ্যের দাম অর্ডারের সময় ইনবক্সে জানানো ও নিশ্চিত করা দাম অনুযায়ী নির্ধারিত।</p><p>• পেমেন্ট: ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে ডেলিভারি ম্যানের কাছে টাকা পরিশোধ করুন।</p><p>• ডেলিভারি চার্জ: ঢাকার ভেতরে ৳80, ঢাকার বাইরে ৳130 (কিছু পণ্যে ফ্রি ডেলিভারি প্রযোজ্য — পণ্যের বিবরণে উল্লেখ থাকে)।</p><p>• ঢাকার মধ্যে সাধারণত 2-3 দিনে এবং ঢাকার বাইরে 3-5 দিনে ডেলিভারি পৌঁছায়।</p><p>• অর্ডার WhatsApp-এ নিশ্চিত হওয়ার পরই প্রসেস করা হয়।</p>' },
   returns: { title:'Return & Refund Policy', body:'<p>ডেলিভারি ম্যান দাঁড়িয়ে থাকা অবস্থায় পণ্যটি চেক করে নিন।</p><p>প্রোডাক্ট ভালো না লাগলে বা কোনো সমস্যা থাকলে, ডেলিভারি চার্জ দিয়ে রিটার্ন করা যাবে — অর্থাৎ রিটার্নের ক্ষেত্রে ডেলিভারি চার্জটি প্রযোজ্য হবে।</p><p>রিটার্ন বা যেকোনো সমস্যায় WhatsApp-এ জানান: <b>01712-435166</b></p><a class="btn dark" href="https://wa.me/8801712435166" target="_blank" rel="noopener">WhatsApp-এ মেসেজ করুন</a>' },
   tracking: { title:'Order Tracking', body:'<p>আপনার অর্ডারের সর্বশেষ অবস্থা জানতে আমাদের WhatsApp-এ মেসেজ করুন — আপনার নাম, মোবাইল নম্বর এবং অর্ডার করা পণ্যের নাম লিখে পাঠান।</p><p>আমরা কুরিয়ারের সর্বশেষ অবস্থা দেখে আপনাকে জানিয়ে দেবো।</p><p style="font-size:19px"><b>WhatsApp: 01712-435166</b></p><a class="btn dark" href="https://wa.me/8801712435166?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BE%E0%A6%B0%20%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%B0%E0%A7%87%E0%A6%B0%20%E0%A6%85%E0%A6%AC%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener">WhatsApp-এ অর্ডারের অবস্থা জানুন</a>' },
-  account: { title:'রেজিস্ট্রেশন / লগইন', body:'<p>নাম, মোবাইল নম্বর, জেলা, থানা, ঠিকানা ও পাসওয়ার্ড দিয়ে রেজিস্ট্রেশন করুন — অর্ডারের ফর্মে আপনার তথ্য অটো বসে যাবে।</p><p>রেজিস্ট্রেশন ছাড়াও অর্ডার করা যাবে, পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে টাকা পরিশোধ করুন।</p><button class="btn dark" type="button" onclick="return openAccount()">রেজিস্ট্রেশন / লগইন করুন</button>' }
+  account: { title:'রেজিস্ট্রেশন / লগইন', body:'<p>নাম, মোবাইল নম্বর, জেলা, থানা, ঠিকানা ও পাসওয়ার্ড দিয়ে রেজিস্ট্রেশন করুন — অর্ডারের ফর্মে আপনার তথ্য অটো বসে যাবে।</p><p>প্রথমে রেজিস্ট্রেশন / লগইন করলেই পণ্য দেখা ও অর্ডার করা যাবে। পণ্য হাতে পেয়ে ক্যাশ অন ডেলিভারিতে টাকা পরিশোধ করুন।</p><button class="btn dark" type="button" onclick="return openAccount()">রেজিস্ট্রেশন / লগইন করুন</button>' }
 };
 function openInfo(key){
   stampTap('info:' + key);
@@ -6322,6 +6328,58 @@ var registeredAccount = null;
 var accountUser = null;
 var accountTab = 'register';
 var lastAccountSubmitAt = 0;
+var accountGateActive = false;
+var ACCOUNT_STORAGE_KEY = 'poshakrajAccountV1';
+var ACCOUNT_SESSION_KEY = 'poshakrajLoggedInPhoneV1';
+function hashAccountPassword(phone, password){
+  var str = 'poshakraj:' + phone + ':' + password;
+  var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (var i = 0; i < str.length; i++){
+    var ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h2 >>> 0).toString(16) + (h1 >>> 0).toString(16);
+}
+function persistAccount(){
+  try {
+    if (registeredAccount) window.localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(registeredAccount));
+    if (accountUser) window.localStorage.setItem(ACCOUNT_SESSION_KEY, accountUser.phone);
+    else window.localStorage.removeItem(ACCOUNT_SESSION_KEY);
+  } catch (e) {}
+}
+function loadStoredAccount(){
+  try {
+    var raw = window.localStorage.getItem(ACCOUNT_STORAGE_KEY);
+    if (raw){
+      var saved = JSON.parse(raw);
+      if (saved && saved.phone && saved.passwordHash) registeredAccount = saved;
+    }
+    var loggedPhone = window.localStorage.getItem(ACCOUNT_SESSION_KEY);
+    if (registeredAccount && loggedPhone && loggedPhone === registeredAccount.phone)
+      accountUser = registeredAccount;
+  } catch (e) {}
+}
+function enforceAccountGate(tab){
+  if (accountUser) return false;
+  accountGateActive = true;
+  document.body.classList.add('account-gate');
+  var modal = document.getElementById('accountModal');
+  if (modal) modal.classList.add('gate');
+  openAccount(tab || (registeredAccount ? 'login' : 'register'));
+  var first = document.getElementById(registeredAccount && accountTab === 'login' ? 'loginPhone' : 'regName');
+  if (first) setTimeout(function(){ try { first.focus(); } catch (e) {} }, 80);
+  return true;
+}
+function finishAccountGate(){
+  accountGateActive = false;
+  document.body.classList.remove('account-gate');
+  var modal = document.getElementById('accountModal');
+  if (modal) modal.classList.remove('gate');
+  closeAccount();
+}
 function renderAccount(){
   var loggedIn = !!accountUser;
   var tabs = document.getElementById('accountTabs');
@@ -6358,6 +6416,7 @@ function openAccount(tab){
   return false;
 }
 function closeAccount(){
+  if (accountGateActive && !accountUser) return false;
   var modal = document.getElementById('accountModal');
   if (modal) modal.classList.remove('open');
   syncBodyOverflow();
@@ -6416,12 +6475,14 @@ function submitRegistration(e){
   ]);
   if (!ok) return false;
   registeredAccount = { name:name, phone:phone, district:district, thana:thana,
-    address:address, password:password };
+    address:address, passwordHash:hashAccountPassword(phone, password) };
   accountUser = registeredAccount;
+  persistAccount();
   applyAccountToOrder();
   document.getElementById('regPassword').value = '';
   document.getElementById('regPassword2').value = '';
   renderAccount();
+  finishAccountGate();
   toast('রেজিস্ট্রেশন সম্পন্ন হয়েছে। স্বাগতম, ' + name + '!');
   return false;
 }
@@ -6438,24 +6499,28 @@ function submitLogin(e){
   ]);
   if (!ok) return false;
   if (!registeredAccount || registeredAccount.phone !== phone ||
-      registeredAccount.password !== password){
+      registeredAccount.passwordHash !== hashAccountPassword(phone, password)){
     setOrderError('loginPassword',
       'মোবাইল নম্বর বা পাসওয়ার্ড মিলছে না। আগে রেজিস্ট্রেশন না করে থাকলে রেজিস্ট্রেশন করুন।');
     document.getElementById('loginPassword').focus();
     return false;
   }
   accountUser = registeredAccount;
+  persistAccount();
   applyAccountToOrder();
   document.getElementById('loginPassword').value = '';
   renderAccount();
+  finishAccountGate();
   toast('লগইন হয়েছে। স্বাগতম, ' + accountUser.name + '!');
   return false;
 }
 function logoutAccount(){
   accountUser = null;
   accountTab = 'login';
+  persistAccount();
   renderAccount();
   toast('লগআউট হয়েছে।');
+  enforceAccountGate('login');
   return false;
 }
 window.openAccount = openAccount;
@@ -6465,6 +6530,11 @@ window.togglePassword = togglePassword;
 window.submitRegistration = submitRegistration;
 window.submitLogin = submitLogin;
 window.logoutAccount = logoutAccount;
+window.enforceAccountGate = enforceAccountGate;
+loadStoredAccount();
+renderAccount();
+if (accountUser) applyAccountToOrder();
+else enforceAccountGate();
 var registerFormEl = document.getElementById('registerForm');
 if (registerFormEl) registerFormEl.addEventListener('submit', submitRegistration);
 var loginFormEl = document.getElementById('loginForm');
