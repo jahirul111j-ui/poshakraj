@@ -2432,14 +2432,14 @@
             <div class="order-error" id="regPhoneError" role="alert"></div>
           </div>
           <div class="order-field">
-            <label for="regDistrict">জেলা <span class="req" aria-hidden="true">*</span></label>
-            <input id="regDistrict" name="district" type="text" autocomplete="address-level1" placeholder="জেলার নাম" aria-describedby="regDistrictError" />
-            <div class="order-error" id="regDistrictError" role="alert"></div>
-          </div>
-          <div class="order-field">
             <label for="regThana">থানা / উপজেলা <span class="req" aria-hidden="true">*</span></label>
             <input id="regThana" name="thana" type="text" autocomplete="address-level2" placeholder="থানার নাম" aria-describedby="regThanaError" />
             <div class="order-error" id="regThanaError" role="alert"></div>
+          </div>
+          <div class="order-field">
+            <label for="regDistrict">জেলা <span class="req" aria-hidden="true">*</span></label>
+            <input id="regDistrict" name="district" type="text" autocomplete="address-level1" placeholder="জেলার নাম" aria-describedby="regDistrictError" />
+            <div class="order-error" id="regDistrictError" role="alert"></div>
           </div>
           <div class="order-field full">
             <label for="regAddress">ঠিকানা <span class="req" aria-hidden="true">*</span></label>
@@ -2463,9 +2463,25 @@
             <div class="order-error" id="regPassword2Error" role="alert"></div>
           </div>
         </div>
-        <button class="account-submit" type="submit">রেজিস্ট্রেশন করুন</button>
-        <p class="account-note">রেজিস্ট্রেশন করলে অর্ডারের ফর্মে আপনার নাম, মোবাইল নম্বর ও ঠিকানা অটো বসে যাবে। এই ফোনে অ্যাকাউন্ট সেভ থাকবে; পরে মোবাইল নম্বর ও পাসওয়ার্ড দিয়ে লগইন করতে পারবেন।</p>
+        <button class="account-submit" type="submit">ওকে — তথ্য যাচাই করুন</button>
+        <p class="account-note">সব তথ্য পূরণ করে ওকে চাপলে আপনার তথ্যগুলো সামনে আসবে। যাচাই করে ঠিক থাকলে নিচে কনফার্ম বাটনে চাপ দিলেই রেজিস্ট্রেশন সেভ হয়ে যাবে।</p>
       </form>
+
+      <div id="registerReview" style="display:none">
+        <p class="account-gate-note">আপনার তথ্যগুলো যাচাই করুন। সব ঠিক থাকলে নিচে কনফার্ম বাটনে চাপ দিন — তাহলেই রেজিস্ট্রেশন সেভ হয়ে যাবে। ভুল থাকলে তথ্য ঠিক করুন বাটনে চাপ দিয়ে ঠিক করে নিন।</p>
+        <div class="account-profile">
+          <h4 id="reviewName"></h4>
+          <p id="reviewPhone"></p>
+          <p id="reviewThana"></p>
+          <p id="reviewDistrict"></p>
+          <p id="reviewAddress"></p>
+          <p>পাসওয়ার্ড: •••••• (সেট করা হয়েছে)</p>
+        </div>
+        <div class="account-actions">
+          <button class="account-submit" type="button" style="margin-top:0" onclick="return confirmRegistration()">কনফার্ম — রেজিস্ট্রেশন সেভ করুন</button>
+          <button class="account-logout" type="button" onclick="return editRegistration()">তথ্য ঠিক করুন</button>
+        </div>
+      </div>
 
       <form class="account-form" id="loginForm" novalidate style="display:none" onsubmit="return submitLogin(event)">
         <div class="order-fields">
@@ -6338,6 +6354,7 @@ var accountUser = null;
 var accountTab = 'register';
 var lastAccountSubmitAt = 0;
 var accountGateActive = false;
+var pendingRegistration = null;
 var ACCOUNT_STORAGE_KEY = 'poshakrajAccountV1';
 var ACCOUNT_SESSION_KEY = 'poshakrajLoggedInPhoneV1';
 function hashAccountPassword(phone, password){
@@ -6396,9 +6413,12 @@ function renderAccount(){
   var regForm = document.getElementById('registerForm');
   var loginForm = document.getElementById('loginForm');
   var profile = document.getElementById('accountProfile');
+  var review = document.getElementById('registerReview');
+  var reviewing = !loggedIn && accountTab === 'register' && !!pendingRegistration;
   var title = document.getElementById('accountTitle');
-  if (tabs) tabs.style.display = loggedIn ? 'none' : '';
-  if (regForm) regForm.style.display = (!loggedIn && accountTab === 'register') ? '' : 'none';
+  if (tabs) tabs.style.display = (loggedIn || reviewing) ? 'none' : '';
+  if (review) review.style.display = reviewing ? '' : 'none';
+  if (regForm) regForm.style.display = (!loggedIn && accountTab === 'register' && !reviewing) ? '' : 'none';
   if (loginForm) loginForm.style.display = (!loggedIn && accountTab === 'login') ? '' : 'none';
   if (profile) profile.style.display = loggedIn ? '' : 'none';
   var tabReg = document.getElementById('accountTabRegister');
@@ -6406,7 +6426,8 @@ function renderAccount(){
   if (tabReg){ tabReg.classList.toggle('active', accountTab === 'register'); tabReg.setAttribute('aria-selected', accountTab === 'register' ? 'true' : 'false'); }
   if (tabLogin){ tabLogin.classList.toggle('active', accountTab === 'login'); tabLogin.setAttribute('aria-selected', accountTab === 'login' ? 'true' : 'false'); }
   if (title) title.textContent = loggedIn ? 'প্রোফাইল'
-    : (accountTab === 'login' ? 'লগইন করুন' : 'রেজিস্ট্রেশন করুন');
+    : (reviewing ? 'তথ্য যাচাই করুন'
+    : (accountTab === 'login' ? 'লগইন করুন' : 'রেজিস্ট্রেশন করুন'));
   if (loggedIn){
     document.getElementById('profileName').textContent = accountUser.name;
     document.getElementById('profilePhone').textContent = 'মোবাইল: ' + accountUser.phone;
@@ -6435,6 +6456,7 @@ function closeAccount(){
   return false;
 }
 function setAccountTab(tab){
+  pendingRegistration = null;
   accountTab = tab === 'login' ? 'login' : 'register';
   renderAccount();
   return false;
@@ -6486,9 +6508,23 @@ function submitRegistration(e){
     ['regPassword2', password2 === password && password2 ? '' : 'কনফার্ম পাসওয়ার্ড আগের পাসওয়ার্ডের সঙ্গে মিলছে না।']
   ]);
   if (!ok) return false;
-  registeredAccount = { name:name, phone:phone, district:district, thana:thana,
+  pendingRegistration = { name:name, phone:phone, district:district, thana:thana,
     address:address,
     passwordHash:hashAccountPassword(phone, password) };
+  document.getElementById('reviewName').textContent = 'নাম: ' + name;
+  document.getElementById('reviewPhone').textContent = 'মোবাইল নম্বর: ' + phone;
+  document.getElementById('reviewThana').textContent = 'থানা / উপজেলা: ' + thana;
+  document.getElementById('reviewDistrict').textContent = 'জেলা: ' + district;
+  document.getElementById('reviewAddress').textContent = 'ঠিকানা: ' + address;
+  renderAccount();
+  var reviewEl = document.getElementById('registerReview');
+  if (reviewEl) reviewEl.scrollIntoView({ block:'start', behavior:'smooth' });
+  return false;
+}
+function confirmRegistration(){
+  if (!pendingRegistration) return false;
+  registeredAccount = pendingRegistration;
+  pendingRegistration = null;
   accountUser = registeredAccount;
   persistAccount();
   applyAccountToOrder();
@@ -6496,7 +6532,14 @@ function submitRegistration(e){
   document.getElementById('regPassword2').value = '';
   renderAccount();
   finishAccountGate();
-  toast('রেজিস্ট্রেশন সম্পন্ন হয়েছে। স্বাগতম, ' + name + '!');
+  toast('রেজিস্ট্রেশন সম্পন্ন হয়েছে। স্বাগতম, ' + accountUser.name + '!');
+  return false;
+}
+function editRegistration(){
+  pendingRegistration = null;
+  renderAccount();
+  var first = document.getElementById('regName');
+  if (first){ first.focus(); first.scrollIntoView({ block:'center', behavior:'smooth' }); }
   return false;
 }
 function submitLogin(e){
@@ -6541,6 +6584,8 @@ window.closeAccount = closeAccount;
 window.setAccountTab = setAccountTab;
 window.togglePassword = togglePassword;
 window.submitRegistration = submitRegistration;
+window.confirmRegistration = confirmRegistration;
+window.editRegistration = editRegistration;
 window.submitLogin = submitLogin;
 window.logoutAccount = logoutAccount;
 window.enforceAccountGate = enforceAccountGate;
